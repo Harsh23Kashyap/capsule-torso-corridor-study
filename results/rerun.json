@@ -1,0 +1,44 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment/.venv (uv.lock: numpy 2.3.5, CPython 3.13.14), no new build; python -B -s with PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, PYTHONHASHSEED=0. Bytecode writes off; pre-existing src/__pycache__ was not deleted (Python checks any .pyc against the source before use). Run via prt heavy; the runner re-checked the seal before running.",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0 ./environment/.venv/bin/python -B -s ./scripts/run_extension.py ./results/rerun-1",
+  "python3 -B validate/validate_extension.py rerun-1 /tmp/s172-rerun-v.json (independent validator on the rerun, output not kept in the package)"
+ ],
+ "original": "results/extension-1",
+ "rerun": "results/rerun-1",
+ "methods_rerun": [
+  "eq2 (control)",
+  "continuous (treatment)",
+  "disc (secondary control)"
+ ],
+ "rows_compared": 120,
+ "compared": [
+  "progress.jsonl[*].seed",
+  "progress.jsonl[*].width",
+  "progress.jsonl[*].capsule",
+  "progress.jsonl[*].rot_cap_deg",
+  "progress.jsonl[*].rotation_rule",
+  "progress.jsonl[*].deadlock",
+  "progress.jsonl[*].contact_steps",
+  "progress.jsonl[*].travel_time",
+  "progress.jsonl[*].peak_rotation_deg",
+  "summary.json (all fields)"
+ ],
+ "excluded_fields": [
+  "wall-clock timings (not written by the runner)"
+ ],
+ "tolerances": {
+  "deadlock": "exact (PROTOCOL.md)",
+  "travel_time": 1e-09,
+  "peak_rotation_deg": 1e-09,
+  "other fields": "exact"
+ },
+ "byte_identical_progress_jsonl": true,
+ "sha256": {
+  "results/extension-1/progress.jsonl": "d35faddb03f9f5790d776b740f461f3c5990b5480e5669f6689e6d92a8914046",
+  "results/rerun-1/progress.jsonl": "d35faddb03f9f5790d776b740f461f3c5990b5480e5669f6689e6d92a8914046"
+ },
+ "matched": true,
+ "differences": []
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Capsule torsos in a narrow corridor</title>
+  <meta name="description" content="An independent reimplementation of a capsule torso crowd model: discs against capsules in a two-agent corridor, and a test of the rotation rule.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Capsule torsos in a narrow corridor</p>
+    <p class="masthead-note">An independent study of a crowd simulation paper</p>
+  </header>
+  <main id="main">
+    <div id="app">
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <h1 id="question">Can two walkers shaped like shoulders pass in a corridor where round ones get stuck?</h1>
+          <p class="lede">Talukdar and Weiss (2025) model each person's torso from above as a capsule, a bar with round ends, and turn it sideways when the gap ahead is narrow. In their simulations, capsules rotate and pass where discs of the same width deadlock.</p>
+          <p class="finding">In our reimplementation, two discs deadlocked in 10 of 10 runs at every corridor width we tried, as in the paper. Two capsules that turned by the continuous rotation rule passed in 40 of 40 runs.</p>
+          <p class="example">Saved example, width 6.0: discs deadlocked in 10 of 10 starts; capsules on the continuous rule deadlocked in 0 of 10.</p>
+          <p><button id="open-example" class="primary" type="button">Inspect width 6.0</button></p>
+        </div>
+        <figure class="hero-figure">
+          <div class="plan-pair">
+            <div>
+              <p class="plan-label">Discs</p>
+              <div id="hero-disc" class="plan-slot"></div>
+            </div>
+            <div>
+              <p class="plan-label">Capsules, continuous rule</p>
+              <div id="hero-capsule" class="plan-slot"></div>
+            </div>
+          </div>
+          <figcaption>Width 6.0 from above. Capsules are drawn at their measured mean peak rotation, each against its own wall. The dashed red line is the corridor centre: a torso fits when it stays on its side of it.</figcaption>
+        </figure>
+      </section>
+
+      <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+      <div id="error" class="error" hidden>
+        <p>The saved results could not be loaded, so the plan views, the chart and the inspector are empty. The text on this page does not depend on them.</p>
+        <button id="retry" type="button">Retry</button>
+      </div>
+
+      <section aria-labelledby="paper">
+        <h2 id="paper">The paper: capsule torsos with a rotation planner</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Crowd simulators usually treat each person as a disc. A disc as wide as the shoulders cannot get through a gap that a real person passes by turning sideways. The paper replaces the disc with a capsule and adds a planner that turns the torso when the clearance ahead is smaller than the capsule's width.</p>
+          </div>
+          <div>
+            <h3>The method in plain terms</h3>
+            <p>Each agent is a segment of length l with a circle of radius r at each end. The simulation is position based: every step it predicts where agents go, then pushes apart any agents or walls that overlap. The planner reads the clearance c ahead and sets a target rotation; the paper's Eq. 2 gives it as <span class="formula">arccos(c / (2r + l))</span> when c lies between 2r and 2r + l. Its Figure 12 sweeps two agents passing in corridors of decreasing width, and its Figure 8 shows capsules passing where discs deadlock.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="repro">
+        <h2 id="repro">Reproduction: two agents in a corridor, rebuilt in NumPy</h2>
+        <div class="two-col">
+          <div>
+            <h3>What we rebuilt</h3>
+            <p>We rewrote the model from the paper's equations and parameter table. The authors' code has no license, so we read it to check our version and copied nothing. The paper leaves several values out, so we chose them and wrote them down before any run.</p>
+          </div>
+          <div>
+            <h3>How close we came: capsules against discs, sealed cohort and first development baseline</h3>
+            <ul class="facts">
+              <li>Sealed cohort, widths 6.0 to 7.5: discs of radius l/2 + r deadlocked in 10 of 10 runs at every width, matching the paper's capsule versus disc ordering.</li>
+              <li>Development baseline: with Eq. 2 as printed, our first baseline deadlocked the capsules at widths 6.0, 6.5 and 7.0 (3 of 7 widths), so it failed our capsule versus disc check.</li>
+              <li>We read this as a difference in setup: the authors' code uses a different rotation formula, and the paper leaves out tau0, alpha, the rotation cap, the sidestep speed and the corridor geometry.</li>
+              <li>Absolute travel times and angles depend on the values we chose, so only the ordering is compared with the paper.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ext">
+        <h2 id="ext">Extension: Eq. 2 as printed against a continuous rule, 40 paired starts</h2>
+        <div class="two-col">
+          <div>
+            <h3>The idea</h3>
+            <p>For a clearance between 2r and 2r + l, Eq. 2 asks for less rotation than the angle at which the torso's cross width fits the gap. We tested the continuous rule <span class="formula">arccos((c - 2r) / l)</span>, which asks for exactly that angle, against Eq. 2 on the same jittered starts at widths 6.0, 6.5, 7.0 and 7.5, under a protocol sealed before the run.</p>
+          </div>
+          <div>
+            <h3>Result on the 40 paired starts</h3>
+            <ul class="facts">
+              <li>The continuous rule let both capsules pass in 40 of 40 runs; Eq. 2 as printed let them pass in 7 of 40.</li>
+              <li>The paired pass-rate difference is 0.825 (Wald 95% interval 0.707 to 0.943). All 33 discordant pairs favour the continuous rule; one-sided exact McNemar p = 1.2e-10.</li>
+              <li>The registered target was a difference of at least 0.30 with the interval's lower bound above 0, and at least 10 discordant pairs. Both were met.</li>
+              <li>Eq. 2 deadlocked in 10 of 10 runs at widths 6.0, 6.5 and 7.0 and in 3 of 10 at 7.5. The continuous rule deadlocked in 0 of 10 at every width.</li>
+              <li>All 33 Eq. 2 deadlocks (100%) had a mean peak rotation below the fit angle; the registered bar was 80%.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="chart-figure">
+          <h3 id="chart-title">Mean peak rotation by width, both capsule rules, 40 paired starts</h3>
+          <ul class="legend">
+            <li><span class="key key-cont" aria-hidden="true"></span>Continuous rule</li>
+            <li><span class="key key-eq2" aria-hidden="true"></span>Eq. 2 as printed</li>
+            <li class="axis-note">Across: corridor width. Up: mean peak rotation in degrees</li>
+          </ul>
+          <div id="chart" class="chart-slot" role="img" aria-labelledby="chart-title chart-caption"></div>
+          <figcaption id="chart-caption">Mean peak rotation under Eq. 2 was 52.7, 45.2, 36.6 and 26.9 degrees at widths 6.0 to 7.5; under the continuous rule it was 70.2, 60.0, 48.7 and 35.5 degrees. Mean travel time of passing runs under the continuous rule was 14.32, 13.84, 13.43 and 13.07 s; under Eq. 2 only width 7.5 had passing runs, at 13.76 s over 7 runs.</figcaption>
+        </figure>
+      </section>
+
+      <section id="inspector" aria-labelledby="inspect" class="inspector">
+        <h2 id="inspect" tabindex="-1">Inspector: one corridor width, three agent models, 10 starts each</h2>
+        <p>Pick a width to see how each model did on the same 10 jittered starts, compare the three side by side, then download that width with its provenance. The download is checked by a script that ships with the study.</p>
+        <div class="controls">
+          <div class="widths" role="group" aria-label="Corridor width">
+            <button type="button" data-width="6.0" aria-pressed="false">Width 6.0</button>
+            <button type="button" data-width="6.5" aria-pressed="false">Width 6.5</button>
+            <button type="button" data-width="7.0" aria-pressed="false">Width 7.0</button>
+            <button type="button" data-width="7.5" aria-pressed="false">Width 7.5</button>
+          </div>
+          <button id="play" type="button">Step through widths</button>
+          <span id="playstate" class="playstate">stopped</span>
+        </div>
+        <div class="lanes">
+          <article class="lane" id="lane-eq2" aria-labelledby="lane-eq2-title">
+            <h3 id="lane-eq2-title">Capsules, Eq. 2 as printed</h3>
+            <div class="plan-slot" data-plan></div>
+            <div class="strip" data-strip aria-hidden="true"></div>
+            <dl class="pair-list">
+              <dt>Deadlocks</dt><dd class="deadlocks">loading</dd>
+              <dt>Mean peak rotation</dt><dd class="rotation">loading</dd>
+              <dt>Mean travel time, passing runs</dt><dd class="travel">loading</dd>
+            </dl>
+          </article>
+          <article class="lane lane-cont" id="lane-continuous" aria-labelledby="lane-continuous-title">
+            <h3 id="lane-continuous-title">Capsules, continuous rule</h3>
+            <div class="plan-slot" data-plan></div>
+            <div class="strip" data-strip aria-hidden="true"></div>
+            <dl class="pair-list">
+              <dt>Deadlocks</dt><dd class="deadlocks">loading</dd>
+              <dt>Mean peak rotation</dt><dd class="rotation">loading</dd>
+              <dt>Mean travel time, passing runs</dt><dd class="travel">loading</dd>
+            </dl>
+          </article>
+          <article class="lane" id="lane-disc" aria-labelledby="lane-disc-title">
+            <h3 id="lane-disc-title">Discs of radius l/2 + r</h3>
+            <div class="plan-slot" data-plan></div>
+            <div class="strip" data-strip aria-hidden="true"></div>
+            <dl class="pair-list">
+              <dt>Deadlocks</dt><dd class="deadlocks">loading</dd>
+              <dt>Mean peak rotation</dt><dd class="rotation">loading</dd>
+              <dt>Mean travel time, passing runs</dt><dd class="travel">loading</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="strip-note">Each mark is one start: a filled mark passed, a hollow mark deadlocked. Starts are in the same order in every lane.</p>
+        <p><button id="export" class="primary" type="button">Download width 6.0 as JSON</button></p>
+      </section>
+
+      <section aria-labelledby="more" class="disclosures">
+        <h2 id="more">Methods, limits and evidence</h2>
+        <details>
+          <summary>Methods and limits of this corridor study</summary>
+          <ul>
+            <li>Two identical agents, one corridor geometry we chose, and our values for parameters the paper does not report. A different rotation cap or start distance could change which widths deadlock.</li>
+            <li>The cohort varies only the start position, at widths 6.0, 6.5, 7.0 and 7.5. It is not the paper's 80-sample sweep.</li>
+            <li>It says which rule reproduces the reported ordering in this reimplementation, not which rule the authors used, and nothing about real pedestrians.</li>
+            <li>Widths are in the paper's length units.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence and checks behind the numbers</summary>
+          <ul>
+            <li>An independent validator passed 20 of 20 checks and rejected 10 of 10 planted corruptions.</li>
+            <li>A clean rerun reproduced 120 of 120 rows byte for byte.</li>
+            <li>Every number on this page comes from the study's claims file; the inspector reads a data file built only from validated results, and a projection check compares it back.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Not run yet</summary>
+          <p>The full 80-sample sweep of Figure 12, the real-data overlay, and a sensitivity sweep over the rotation cap and tau0.</p>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Talukdar and Weiss, <a href="https://doi.org/10.1145/3728303">Generalized, Dynamic Multi-Agent Torso Crowds</a>, PACMCGIT (2025). Read from the author's version; no text or figures are reproduced here.</li>
+            <li>The authors' code has no license file. It was read privately to check the reimplementation; none of it is copied.</li>
+            <li>The page design followed the Unslop checklist by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Generalized, Dynamic Multi-Agent Torso Crowds; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

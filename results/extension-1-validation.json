@@ -1,0 +1,233 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-1/progress.jsonl": "d35faddb03f9f5790d776b740f461f3c5990b5480e5669f6689e6d92a8914046",
+  "results/extension-1/summary.json": "a574c9ebae2690c8d718f8419d7b373f69d86ab239ca12065ee16f6281437cd1",
+  "results/freeze.json": "062bfe9a319b1476d32d27741dd79df838f45f663d87a8da36bfc24cf4fc74b0",
+  "PROTOCOL.md": "2ddd9a1faa56479ff44c1106dc990271af5dec7be6251974a25edc40005ab24d",
+  "results/receipts/extension-1.json.gz": "6af9dd358aa544887d84e1cfd334cd8538adb3f1675e15d71d83b0bc22e457f0"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 10 seeds x 4 widths x 3 rules = 120",
+   "ok": true,
+   "detail": "120 rows"
+  },
+  {
+   "name": "rows follow cohort order (seed, width, eq2/continuous/disc)",
+   "ok": true,
+   "detail": "first mismatch: None"
+  },
+  {
+   "name": "membership equals the registered cohort",
+   "ok": true,
+   "detail": "120 unique keys"
+  },
+  {
+   "name": "capsule flag matches rule (disc rows are discs)",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "deadlock iff travel_time is null",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "travel times are on the 0.015 s half-step grid and within 40 s",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "disc rows never rotate",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "peak rotation within 0 to 90 degrees",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "contact steps are integers within the step horizon",
+   "ok": true,
+   "detail": "bad rows []"
+  },
+  {
+   "name": "summary.pairs equals recomputed",
+   "ok": true,
+   "detail": "40 vs 40"
+  },
+  {
+   "name": "summary.continuous_only_pass equals recomputed",
+   "ok": true,
+   "detail": "33 vs 33"
+  },
+  {
+   "name": "summary.eq2_only_pass equals recomputed",
+   "ok": true,
+   "detail": "0 vs 0"
+  },
+  {
+   "name": "summary.discordant equals recomputed",
+   "ok": true,
+   "detail": "33 vs 33"
+  },
+  {
+   "name": "summary.mechanism_eq2_deadlocks_under_fit_angle equals recomputed",
+   "ok": true,
+   "detail": "[33, 33] vs [33, 33]"
+  },
+  {
+   "name": "summary.pass_rate_difference equals recomputed",
+   "ok": true,
+   "detail": "0.825 vs 0.825"
+  },
+  {
+   "name": "summary.mcnemar_exact_p_one_sided equals recomputed",
+   "ok": true,
+   "detail": "1.1641532182693481e-10 vs 1.1641532182693481e-10"
+  },
+  {
+   "name": "summary.ci95 equals recomputed",
+   "ok": true,
+   "detail": "[0.7072469745611604, 0.9427530254388395] vs [0.7072469745611604, 0.9427530254388395]"
+  },
+  {
+   "name": "sealed files match freeze.json hashes",
+   "ok": true,
+   "detail": "9 files, drifted []"
+  },
+  {
+   "name": "receipt input hashes match the seal",
+   "ok": true,
+   "detail": "3 inputs, mismatched []"
+  },
+  {
+   "name": "receipt exit code 0, not timed out",
+   "ok": true,
+   "detail": "returncode 0"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 3 and 4",
+   "rejected": true,
+   "caught_by": [
+    "rows follow cohort order (seed, width, eq2/continuous/disc)"
+   ]
+  },
+  {
+   "name": "reorder: shuffle all rows",
+   "rejected": true,
+   "caught_by": [
+    "rows follow cohort order (seed, width, eq2/continuous/disc)"
+   ]
+  },
+  {
+   "name": "score change: one eq2 deadlock turned into a pass",
+   "rejected": true,
+   "caught_by": [
+    "summary.continuous_only_pass equals recomputed",
+    "summary.discordant equals recomputed",
+    "summary.mechanism_eq2_deadlocks_under_fit_angle equals recomputed"
+   ]
+  },
+  {
+   "name": "score change: one travel time plus 0.5 s",
+   "rejected": true,
+   "caught_by": [
+    "travel times are on the 0.015 s half-step grid and within 40 s"
+   ]
+  },
+  {
+   "name": "score change: disc peak rotation set to 12 degrees",
+   "rejected": true,
+   "caught_by": [
+    "disc rows never rotate"
+   ]
+  },
+  {
+   "name": "membership change: drop one (seed, width) triple",
+   "rejected": true,
+   "caught_by": [
+    "row count is 10 seeds x 4 widths x 3 rules = 120",
+    "rows follow cohort order (seed, width, eq2/continuous/disc)",
+    "membership equals the registered cohort"
+   ]
+  },
+  {
+   "name": "membership change: one triple relabelled to dev seed 5",
+   "rejected": true,
+   "caught_by": [
+    "rows follow cohort order (seed, width, eq2/continuous/disc)",
+    "membership equals the registered cohort"
+   ]
+  },
+  {
+   "name": "membership change: duplicate last row",
+   "rejected": true,
+   "caught_by": [
+    "row count is 10 seeds x 4 widths x 3 rules = 120",
+    "rows follow cohort order (seed, width, eq2/continuous/disc)",
+    "membership equals the registered cohort"
+   ]
+  },
+  {
+   "name": "label flip: swap eq2 and continuous labels in pair 0",
+   "rejected": true,
+   "caught_by": [
+    "rows follow cohort order (seed, width, eq2/continuous/disc)",
+    "summary.continuous_only_pass equals recomputed",
+    "summary.eq2_only_pass equals recomputed"
+   ]
+  },
+  {
+   "name": "label flip: disc row marked capsule",
+   "rejected": true,
+   "caught_by": [
+    "capsule flag matches rule (disc rows are discs)"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.825,
+  "pairs": 40,
+  "continuous_only_pass": 33,
+  "eq2_only_pass": 0,
+  "discordant": 33,
+  "pass_rate_difference": 0.825,
+  "ci95": [
+   0.7072469745611604,
+   0.9427530254388395
+  ],
+  "mcnemar_exact_p_one_sided": 1.1641532182693481e-10,
+  "mechanism_eq2_deadlocks_under_fit_angle": [
+   33,
+   33
+  ],
+  "deadlocks_by_width": {
+   "6.0": {
+    "eq2": 10,
+    "continuous": 0,
+    "disc": 10
+   },
+   "6.5": {
+    "eq2": 10,
+    "continuous": 0,
+    "disc": 10
+   },
+   "7.0": {
+    "eq2": 10,
+    "continuous": 0,
+    "disc": 10
+   },
+   "7.5": {
+    "eq2": 3,
+    "continuous": 0,
+    "disc": 10
+   }
+  }
+ }
+}

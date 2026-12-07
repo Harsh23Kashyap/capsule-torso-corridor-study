@@ -1,0 +1,136 @@
+{
+ "pairs": [
+  {
+   "name": "light text on page",
+   "fg": "#1d1c1a",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light secondary on page",
+   "fg": "#4a4843",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on page",
+   "fg": "#5f5c55",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#1d1c1a",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#5f5c55",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink on page",
+   "fg": "#881100",
+   "bg": "#f6f5f1",
+   "kind": "text"
+  },
+  {
+   "name": "light accent ink on surface",
+   "fg": "#881100",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light button text on accent",
+   "fg": "#ffffff",
+   "bg": "#881100",
+   "kind": "text"
+  },
+  {
+   "name": "light control rule line on surface",
+   "fg": "#5f5c55",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light wall line on surface",
+   "fg": "#1d1c1a",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on page",
+   "fg": "#881100",
+   "bg": "#f6f5f1",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on page",
+   "fg": "#ecebe6",
+   "bg": "#161513",
+   "kind": "text"
+  },
+  {
+   "name": "dark secondary on page",
+   "fg": "#c4c1b8",
+   "bg": "#161513",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on page",
+   "fg": "#a19e95",
+   "bg": "#161513",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#ecebe6",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#a19e95",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink on page",
+   "fg": "#ff9178",
+   "bg": "#161513",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent ink on surface",
+   "fg": "#ff9178",
+   "bg": "#201f1c",
+   "kind": "text"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#161513",
+   "bg": "#ff9178",
+   "kind": "text"
+  },
+  {
+   "name": "dark control rule line on surface",
+   "fg": "#a19e95",
+   "bg": "#201f1c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark wall line on surface",
+   "fg": "#ecebe6",
+   "bg": "#201f1c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on page",
+   "fg": "#ff9178",
+   "bg": "#161513",
+   "kind": "ui"
+  }
+ ]
+}

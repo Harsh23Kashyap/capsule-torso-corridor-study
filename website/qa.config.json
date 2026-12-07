@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["torso-crowds-prefs"],
+  "steps": [
+    {"name": "choose width 7.5", "actions": [{"click": "[data-width='7.5']"}], "expect": [{"text": ["#lane-eq2 .deadlocks", "^3 of 10 starts$"]}, {"text": ["#lane-eq2 .travel", "13.76 s over 7 runs"]}, {"text": ["#lane-continuous .deadlocks", "^0 of 10 starts$"]}]},
+    {"name": "compare at width 6.0 from the hero action", "actions": [{"click": "#open-example"}], "expect": [{"text": ["#lane-eq2 .rotation", "52.7"]}, {"text": ["#lane-continuous .rotation", "70.2"]}, {"text": ["#lane-disc .deadlocks", "^10 of 10 starts$"]}]},
+    {"name": "arrow key moves the width", "actions": [{"focus": "[data-width='6.0']"}, {"press": "ArrowRight"}], "expect": [{"text": ["#export", "width 6.5"]}]},
+    {"name": "open methods and limits", "actions": [{"click": "details summary"}], "expect": [{"visible": "details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"click": "[data-width='7.0']"}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

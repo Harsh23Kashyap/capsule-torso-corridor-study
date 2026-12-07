@@ -1,0 +1,7 @@
+# Structural numbers that are not results
+# publication year of the paper
+2025
+# figure number in the paper
+8
+# license version (CC BY 4.0)
+4.0

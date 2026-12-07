@@ -1,0 +1,156 @@
+[
+ {
+  "width": 6.0,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 14.309999999999887,
+  "peak_rotation_deg": 69.81746624320745,
+  "contact_steps": 40,
+  "seconds": 0.032
+ },
+ {
+  "width": 6.5,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 13.799999999999898,
+  "peak_rotation_deg": 59.41039799015395,
+  "contact_steps": 30,
+  "seconds": 0.031
+ },
+ {
+  "width": 7.0,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 13.409999999999906,
+  "peak_rotation_deg": 47.75242030333975,
+  "contact_steps": 21,
+  "seconds": 0.029
+ },
+ {
+  "width": 7.5,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 13.019999999999914,
+  "peak_rotation_deg": 33.329214406726855,
+  "contact_steps": 10,
+  "seconds": 0.026
+ },
+ {
+  "width": 8.0,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 1.4574827811144605e-06,
+  "contact_steps": 0,
+  "seconds": 0.026
+ },
+ {
+  "width": 9.0,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 0,
+  "seconds": 0.026
+ },
+ {
+  "width": 10.0,
+  "capsule": true,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 0,
+  "seconds": 0.025
+ },
+ {
+  "width": 6.0,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": true,
+  "travel_time": null,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 1194,
+  "seconds": 0.059
+ },
+ {
+  "width": 6.5,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": true,
+  "travel_time": null,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 1188,
+  "seconds": 0.059
+ },
+ {
+  "width": 7.0,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": true,
+  "travel_time": null,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 1178,
+  "seconds": 0.06
+ },
+ {
+  "width": 7.5,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": true,
+  "travel_time": null,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 1163,
+  "seconds": 0.06
+ },
+ {
+  "width": 8.0,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 5,
+  "seconds": 0.017
+ },
+ {
+  "width": 9.0,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 0,
+  "seconds": 0.017
+ },
+ {
+  "width": 10.0,
+  "capsule": false,
+  "rot_cap_deg": 2.0,
+  "rotation_rule": "continuous",
+  "deadlock": false,
+  "travel_time": 12.539999999999925,
+  "peak_rotation_deg": 0.0,
+  "contact_steps": 0,
+  "seconds": 0.017
+ }
+]

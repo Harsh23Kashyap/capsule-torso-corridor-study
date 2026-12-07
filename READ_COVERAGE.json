@@ -1,0 +1,67 @@
+{
+ "paper": {
+  "title": "Generalized, Dynamic Multi-Agent Torso Crowds",
+  "version": "author's version of DOI 10.1145/3728303 (PACMCGIT 8(1) Article 4, May 2025)",
+  "url": "https://doi.org/10.1145/3728303",
+  "pdf_sha256": "483551487c7887d6adf54d1e96c53416c81381c31751db57f2dbae3581c33ce6"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 Related Work",
+  "3 Method (3.1 to 3.5, Algorithm 1, Eq. 1 to 6)",
+  "4 Results (incl. Table 1)",
+  "5 Comparison (5.1 Discs, 5.2 Non-disc)",
+  "6 Analysis (incl. Figure 12)",
+  "7 Discussion and limitations"
+ ],
+ "pages_total": 15,
+ "pages_read": 13,
+ "pages_skimmed": 2,
+ "pages_skimmed_list": [
+  "14",
+  "15 (references)"
+ ],
+ "figures_total": 12,
+ "figures_inspected": [
+  "Fig. 4 (capsule measurements, text)",
+  "Fig. 5 (clearance, text)",
+  "Fig. 6 (constraints, text)",
+  "Fig. 8 (page 8 rendered as image)",
+  "Fig. 12 (page 13 rendered as image)",
+  "Table 1 (page 8 rendered as image)"
+ ],
+ "code": {
+  "repo": "https://github.com/sagarbilas/Capsule_PBD",
+  "commit": "245eb8de7b869954d88e5605a96ae7ff2e1aab2a",
+  "license": "none (no LICENSE file); private reading only",
+  "files_read": [
+   {
+    "path": "js/userControlPBD.js",
+    "lines": 2241
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "js/userControlSpherePBD.js and other js/*Main.js",
+   "reason": "scenario and rendering code outside the reproduced path"
+  },
+  {
+   "path": "build/, resources/",
+   "reason": "bundled Three.js and assets"
+  },
+  {
+   "path": "https://github.com/sagarbilas/CapsulePBD",
+   "reason": "older copy of the same code (commit 5f5a59f7fce0463c12503e416997a4ff5034db56), no license"
+  }
+ ],
+ "open_questions": [
+  "Corridor sweep (Fig. 12 bottom): the paper does not state corridor length, start distance, the exact 80 width values, or how travel time and rotation are measured; only the plotted widths 6 to 10 and ranges (travel time about 12.0 to 13.5, rotation 0 to about 85 degrees) are visible.",
+  "Eq. 2 uses c/(2r+l) for the target rotation; the author code's orientationConstraint uses (clearance - radius)/(2*cross_width) with scenario-tuned rotation rates (divisors 100 to 1500). Which one produced Fig. 12 is not stated.",
+  "The 'up to 32% faster' travel time and 'up to 15 times' collision counts versus discs of radius l/2+r are not broken down by scenario; no table gives the per-scenario values.",
+  "Personal space stiffness is given as a range (0.005 to 0.045); tau0 and alpha (Eq. 1) values are not in Table 1.",
+  "Whether the ACM Version of Record is open access could not be verified (ACM blocks scripted access)."
+ ]
+}

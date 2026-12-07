@@ -1,0 +1,1 @@
+dev seeds 0-9 x widths [6.0, 6.5, 7.0, 7.5]: pairs=40 eq2_pass=8 continuous_pass=40 discordant=32

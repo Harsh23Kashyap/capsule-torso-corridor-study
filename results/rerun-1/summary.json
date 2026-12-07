@@ -1,0 +1,16 @@
+{
+ "pairs": 40,
+ "continuous_only_pass": 33,
+ "eq2_only_pass": 0,
+ "discordant": 33,
+ "pass_rate_difference": 0.825,
+ "ci95": [
+  0.7072469745611604,
+  0.9427530254388395
+ ],
+ "mcnemar_exact_p_one_sided": 1.1641532182693481e-10,
+ "mechanism_eq2_deadlocks_under_fit_angle": [
+  33,
+  33
+ ]
+}

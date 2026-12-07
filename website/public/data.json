@@ -1,0 +1,373 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On 40 paired starts, the continuous rotation rule let both capsules pass in 40 of 40 runs; Eq. 2 as printed let them pass in 7 of 40.",
+   "display_values": [
+    "40",
+    "40 of 40",
+    "7 of 40"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The paired pass-rate difference is 0.825 (Wald 95% interval 0.707 to 0.943); all 33 discordant pairs favour the continuous rule, one-sided exact McNemar p = 1.2e-10.",
+   "display_values": [
+    "0.825",
+    "95%",
+    "0.707",
+    "0.943",
+    "33",
+    "1.2e-10"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The registered target was a difference of at least 0.30 with the interval lower bound above 0 and at least 10 discordant pairs; both were met.",
+   "display_values": [
+    "0.30",
+    "0",
+    "10"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Eq. 2 deadlocked in 10 of 10 runs at widths 6.0, 6.5 and 7.0 and in 3 of 10 at width 7.5; the continuous rule deadlocked in 0 of 10 at every width.",
+   "display_values": [
+    "10 of 10",
+    "6.0",
+    "6.5",
+    "7.0",
+    "3 of 10",
+    "7.5",
+    "0 of 10"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Discs of radius l/2 + r deadlocked in 10 of 10 runs at every width, matching the paper's capsule versus disc ordering.",
+   "display_values": [
+    "10 of 10",
+    "2"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Of the 33 Eq. 2 deadlocks, 33 (100%) had a mean peak rotation below the fit angle; the registered bar was 80%.",
+   "display_values": [
+    "33",
+    "100%",
+    "80%"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Mean peak rotation under Eq. 2 was 52.7, 45.2, 36.6 and 26.9 degrees at widths 6.0 to 7.5; under the continuous rule it was 70.2, 60.0, 48.7 and 35.5 degrees.",
+   "display_values": [
+    "52.7",
+    "45.2",
+    "36.6",
+    "26.9",
+    "6.0",
+    "7.5",
+    "70.2",
+    "60.0",
+    "48.7",
+    "35.5"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Mean travel time of passing runs under the continuous rule was 14.32, 13.84, 13.43 and 13.07 s at widths 6.0 to 7.5; under Eq. 2 only width 7.5 had passing runs, at 13.76 s over 7 runs.",
+   "display_values": [
+    "14.32",
+    "13.84",
+    "13.43",
+    "13.07",
+    "6.0",
+    "7.5",
+    "13.76",
+    "7"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "An independent validator passed 20 of 20 checks and rejected 10 of 10 planted corruptions.",
+   "display_values": [
+    "20 of 20",
+    "10 of 10"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A clean rerun reproduced 120 of 120 rows byte for byte.",
+   "display_values": [
+    "120 of 120"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "With Eq. 2 as printed, the development baseline deadlocked at widths 6.0, 6.5 and 7.0 (3 of 7 widths), failing our capsule versus disc tolerance item.",
+   "display_values": [
+    "6.0",
+    "6.5",
+    "7.0",
+    "3 of 7"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "This is a difference in setup: the authors' code uses a different rotation formula and the paper leaves out tau0, alpha, the rotation cap, the sidestep speed and the corridor geometry.",
+   "display_values": []
+  },
+  {
+   "id": "C13",
+   "text": "Unrun: the full 80-sample sweep of Figure 12, the real-data overlay, and a sensitivity sweep over the rotation cap and tau0.",
+   "display_values": [
+    "80",
+    "12"
+   ]
+  }
+ ],
+ "widths": [
+  {
+   "width": "6.0",
+   "rules": {
+    "eq2": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": "52.7",
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    },
+    "continuous": {
+     "runs": 10,
+     "deadlocks": 0,
+     "mean_peak_rotation_deg": "70.2",
+     "mean_travel_time_s": "14.32",
+     "outcomes": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "disc": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": null,
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    }
+   }
+  },
+  {
+   "width": "6.5",
+   "rules": {
+    "eq2": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": "45.2",
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    },
+    "continuous": {
+     "runs": 10,
+     "deadlocks": 0,
+     "mean_peak_rotation_deg": "60.0",
+     "mean_travel_time_s": "13.84",
+     "outcomes": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "disc": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": null,
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    }
+   }
+  },
+  {
+   "width": "7.0",
+   "rules": {
+    "eq2": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": "36.6",
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    },
+    "continuous": {
+     "runs": 10,
+     "deadlocks": 0,
+     "mean_peak_rotation_deg": "48.7",
+     "mean_travel_time_s": "13.43",
+     "outcomes": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "disc": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": null,
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    }
+   }
+  },
+  {
+   "width": "7.5",
+   "rules": {
+    "eq2": {
+     "runs": 10,
+     "deadlocks": 3,
+     "mean_peak_rotation_deg": "26.9",
+     "mean_travel_time_s": "13.76",
+     "outcomes": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "deadlock",
+      "pass",
+      "deadlock",
+      "deadlock",
+      "pass"
+     ]
+    },
+    "continuous": {
+     "runs": 10,
+     "deadlocks": 0,
+     "mean_peak_rotation_deg": "35.5",
+     "mean_travel_time_s": "13.07",
+     "outcomes": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+     ]
+    },
+    "disc": {
+     "runs": 10,
+     "deadlocks": 10,
+     "mean_peak_rotation_deg": null,
+     "mean_travel_time_s": null,
+     "outcomes": [
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock",
+      "deadlock"
+     ]
+    }
+   }
+  }
+ ],
+ "data_sha256": "bf873eed252a85f1d5e02f2c644f17ebb126e6c7c1a43886bf6af42898fb5322"
+}

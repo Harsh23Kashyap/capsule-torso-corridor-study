@@ -13,11 +13,11 @@
     <p class="wordmark">Capsule torsos in a narrow corridor</p>
     <p class="masthead-note">An independent study of a crowd simulation paper</p>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div id="app">
       <section class="hero" aria-labelledby="question">
         <div class="hero-text">
-          <h1 id="question">Can two walkers shaped like shoulders pass in a corridor where round ones get stuck?</h1>
+          <h1 id="question">Two capsules passed in all 40 runs with the revised turn rule</h1>
           <p class="lede">Talukdar and Weiss (2025) model each person's torso from above as a capsule, a bar with round ends, and turn it sideways when the gap ahead is narrow. In their simulations, capsules rotate and pass where discs of the same width deadlock.</p>
           <p class="finding">In our reimplementation, two discs deadlocked in 10 of 10 runs at every corridor width we tried, as in the paper. Two capsules that turned by the continuous rotation rule passed in 40 of 40 runs.</p>
           <p class="example">Saved example, width 6.0: discs deadlocked in 10 of 10 starts; capsules on the continuous rule deadlocked in 0 of 10.</p>
@@ -195,5 +195,5 @@
     <p>An independent study of Generalized, Dynamic Multi-Agent Torso Crowds; not affiliated with or endorsed by its authors.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
-</body>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/capsule-torso-corridor-study">Source and supplied research evidence</a></p></body>
 </html>

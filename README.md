@@ -1,5 +1,7 @@
 # Torso rotation in a two-agent corridor
 
+[Open the interactive study](https://harsh23kashyap.github.io/capsule-torso-corridor-study/)
+
 An independent study of Generalized, Dynamic Multi-Agent Torso Crowds; not affiliated with or endorsed by its authors. Built by Harsh Kashyap.
 
 ## What this is

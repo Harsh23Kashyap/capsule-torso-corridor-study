@@ -50,11 +50,11 @@
         <h2 id="paper">The paper: capsule torsos with a rotation planner</h2>
         <div class="two-col">
           <div>
-            <h3>What it set out to do</h3>
+            <h3>How the paper represents turning in crowds</h3>
             <p>Crowd simulators usually treat each person as a disc. A disc as wide as the shoulders cannot get through a gap that a real person passes by turning sideways. The paper replaces the disc with a capsule and adds a planner that turns the torso when the clearance ahead is smaller than the capsule's width.</p>
           </div>
           <div>
-            <h3>The method in plain terms</h3>
+            <h3>How the capsule planner chooses a turn</h3>
             <p>Each agent is a segment of length l with a circle of radius r at each end. The simulation is position based: every step it predicts where agents go, then pushes apart any agents or walls that overlap. The planner reads the clearance c ahead and sets a target rotation; the paper's Eq. 2 gives it as <span class="formula">arccos(c / (2r + l))</span> when c lies between 2r and 2r + l. Its Figure 12 sweeps two agents passing in corridors of decreasing width, and its Figure 8 shows capsules passing where discs deadlock.</p>
           </div>
         </div>

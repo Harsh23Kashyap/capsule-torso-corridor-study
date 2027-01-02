@@ -35,12 +35,16 @@ ${chevron(3.6, ya, 1)}${chevron(12.4, yb, -1)}
 
 interface ChartEntry { width: string; rules: Record<string, { mean_peak_rotation_deg: string | null }> }
 
-export function chartSvg(entries: ChartEntry[], selected: string): string {
-  const x0 = 70, x1 = 530, yBase = 236, yTop = 36, maxDeg = 80;
+function rotationPlot(entries: ChartEntry[], selected: string, compact: boolean): string {
+  const width = compact ? 280 : 600;
+  const x0 = compact ? 44 : 70, x1 = compact ? 252 : 530;
+  const axisLeft = compact ? 30 : 40, axisRight = compact ? 270 : 560;
+  const halfBand = compact ? 22 : 30;
+  const yBase = 236, yTop = 36, maxDeg = 80;
   const xs = entries.map((_, i) => x0 + (i * (x1 - x0)) / Math.max(1, entries.length - 1));
   const y = (deg: number) => yBase - ((yBase - yTop) * deg) / maxDeg;
-  const grid = [20, 40, 60, 80].map((g) => `<line class="grid" x1="40" x2="560" y1="${y(g)}" y2="${y(g)}"/>`).join("");
-  const band = entries.map((e, i) => e.width === selected ? `<rect class="band" x="${xs[i] - 30}" y="${yTop - 20}" width="60" height="${yBase - yTop + 20}" rx="6"/>` : "").join("");
+  const grid = [20, 40, 60, 80].map((g) => `<line class="grid" x1="${axisLeft}" x2="${axisRight}" y1="${y(g)}" y2="${y(g)}"/>`).join("");
+  const band = entries.map((e, i) => e.width === selected ? `<rect class="band" x="${xs[i] - halfBand}" y="${yTop - 20}" width="${halfBand * 2}" height="${yBase - yTop + 20}" rx="6"/>` : "").join("");
   const series = (rule: string, cls: string, dy: number) => {
     const pts = entries.map((e, i) => [xs[i], y(Number(e.rules[rule].mean_peak_rotation_deg))] as const);
     const line = `<polyline class="line ${cls}" points="${pts.map((p) => p.join(",")).join(" ")}"/>`;
@@ -49,9 +53,13 @@ export function chartSvg(entries: ChartEntry[], selected: string): string {
     return line + dots + labels;
   };
   const xlabels = entries.map((e, i) => `<text class="tick${e.width === selected ? " tick-on" : ""}" x="${xs[i]}" y="${yBase + 30}" text-anchor="middle">${e.width}</text>`).join("");
-  return `<svg viewBox="0 0 600 280" aria-hidden="true" focusable="false">
-${band}${grid}<line class="axis" x1="40" x2="560" y1="${yBase}" y2="${yBase}"/>
-<text class="tick" x="34" y="${yBase + 5}" text-anchor="end">0°</text>
+  return `<svg class="${compact ? "compact" : "wide"}" viewBox="0 0 ${width} 280" aria-hidden="true" focusable="false">
+${band}${grid}<line class="axis" x1="${axisLeft}" x2="${axisRight}" y1="${yBase}" y2="${yBase}"/>
+<text class="tick" x="${axisLeft - 6}" y="${yBase + 5}" text-anchor="end">0°</text>
 ${series("eq2", "s-eq2", 26)}${series("continuous", "s-cont", -14)}${xlabels}
 </svg>`;
+}
+
+export function chartSvg(entries: ChartEntry[], selected: string): string {
+  return rotationPlot(entries, selected, false) + rotationPlot(entries, selected, true);
 }

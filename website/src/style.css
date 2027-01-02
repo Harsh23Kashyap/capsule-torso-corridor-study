@@ -59,6 +59,12 @@ figcaption { color: var(--ink-3); font-size: 0.9rem; margin-top: 12px; max-width
 .key-eq2 { background: var(--ink-2); }
 .chart-slot { aspect-ratio: 600 / 280; width: 100%; max-width: 760px; }
 .chart-slot svg { width: 100%; height: 100%; display: block; }
+.chart-slot .compact { display: none; }
+@media (max-width: 760px) {
+  .chart-slot { aspect-ratio: 1; max-width: 28rem; }
+  .chart-slot .wide { display: none; }
+  .chart-slot .compact { display: block; }
+}
 .grid { stroke: var(--line); }
 .axis { stroke: var(--ink-3); }
 .band { fill: var(--floor); }
